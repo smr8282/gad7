@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>일반화된 불안장애 척도 (GAD-7)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink-deep: #c0637a;
+    --pink-mid: #d98499;
+    --pink-light: #f5d0da;
+    --pink-pale: #fdf0f3;
+    --pink-header: #e8a0b0;
+    --white: #ffffff;
+    --gray-text: #3a2a2e;
+    --border: #e8c4cc;
+    --shadow: rgba(192, 99, 122, 0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: linear-gradient(135deg, #fdf0f3 0%, #fff8fa 50%, #fdeef4 100%);
+    min-height: 100vh;
+    padding: 40px 16px 60px;
+    color: var(--gray-text);
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 36px;
+    animation: fadeDown 0.6s ease;
+  }
+  .header h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--pink-deep);
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+  .header .subtitle {
+    font-size: 0.78rem;
+    color: var(--pink-mid);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .intro-box {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+    line-height: 1.85;
+    font-size: 0.88rem;
+    color: #4a3a3e;
+    box-shadow: 0 4px 18px var(--shadow);
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+  .intro-box .citation {
+    display: block;
+    margin-top: 12px;
+    font-size: 0.76rem;
+    color: var(--pink-mid);
+    line-height: 1.6;
+  }
+
+  .progress-bar-wrap {
+    margin-bottom: 20px;
+    animation: fadeUp 0.6s ease 0.15s both;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--pink-mid);
+    margin-bottom: 6px;
+  }
+  .progress-track {
+    height: 6px;
+    background: var(--pink-light);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink-deep), var(--pink-mid));
+    border-radius: 6px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .table-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 30px var(--shadow);
+    border: 1.5px solid var(--border);
+    animation: fadeUp 0.6s ease 0.2s both;
+    margin-bottom: 32px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead tr {
+    background: linear-gradient(90deg, var(--pink-deep) 0%, var(--pink-mid) 100%);
+  }
+  thead th {
+    color: var(--white);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 14px 6px;
+    text-align: center;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+  }
+  thead th.q-col { text-align: center; padding-left: 20px; }
+  thead th.no-col { width: 44px; }
+  thead th.option-col { width: 90px; }
+
+  tbody tr {
+    border-bottom: 1px solid var(--pink-light);
+    transition: background 0.2s;
+  }
+  tbody tr:nth-child(odd) { background: var(--white); }
+  tbody tr:nth-child(even) { background: var(--pink-pale); }
+  tbody tr:hover { background: #fce8ed; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr.answered { background: #fce8ed !important; }
+
+  td {
+    padding: 13px 6px;
+    font-size: 0.85rem;
+    text-align: center;
+    vertical-align: middle;
+    color: var(--gray-text);
+    line-height: 1.6;
+  }
+  td.no { font-weight: 600; color: var(--pink-deep); width: 44px; }
+  td.question { text-align: left; padding-left: 18px; padding-right: 12px; }
+
+  .radio-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--pink-mid);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    background: white;
+  }
+  input[type="radio"]:hover {
+    border-color: var(--pink-deep);
+    transform: scale(1.1);
+  }
+  input[type="radio"]:checked {
+    background: var(--pink-deep);
+    border-color: var(--pink-deep);
+    box-shadow: 0 0 0 3px rgba(192, 99, 122, 0.2);
+  }
+  input[type="radio"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 7px; height: 7px;
+    background: white;
+    border-radius: 50%;
+  }
+
+  /* 결과 해석 안내 박스 */
+  .legend-box {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 24px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease 0.25s both;
+    box-shadow: 0 4px 18px var(--shadow);
+  }
+  .legend-title {
+    font-size: 0.8rem;
+    color: var(--pink-mid);
+    font-weight: 500;
+    margin-bottom: 10px;
+    letter-spacing: 0.04em;
+  }
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .legend-item {
+    text-align: center;
+    padding: 10px 6px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+  .legend-item .range { font-weight: 600; font-size: 0.92rem; display: block; margin-bottom: 3px; }
+  .l1 { background: #e8f5e9; color: #2e7d32; }
+  .l2 { background: #fff8e1; color: #f57f17; }
+  .l3 { background: #fff3e0; color: #e65100; }
+  .l4 { background: #fce4ec; color: #b71c1c; }
+
+  .submit-area {
+    text-align: center;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+  .submit-btn {
+    background: linear-gradient(135deg, var(--pink-deep), var(--pink-mid));
+    color: white;
+    border: none;
+    padding: 15px 52px;
+    border-radius: 50px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(192, 99, 122, 0.35);
+    transition: all 0.25s ease;
+  }
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(192, 99, 122, 0.45);
+  }
+  .submit-btn:active { transform: translateY(0); }
+
+  .error-msg {
+    color: var(--pink-deep);
+    font-size: 0.85rem;
+    margin-top: 12px;
+    display: none;
+    animation: shake 0.4s ease;
+  }
+  .error-msg.show { display: block; }
+
+  /* Result modal */
+  .result-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(60, 20, 30, 0.45);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .result-overlay.show { display: flex; }
+
+  .result-card {
+    background: white;
+    border-radius: 20px;
+    padding: 44px 40px 36px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(192, 99, 122, 0.3);
+    animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .result-icon {
+    width: 68px; height: 68px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 2rem;
+  }
+  .result-score {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--pink-deep);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .result-score-label {
+    font-size: 0.78rem;
+    color: var(--pink-mid);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .result-level {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--gray-text);
+    margin-bottom: 14px;
+  }
+  .result-msg {
+    font-size: 0.88rem;
+    color: #5a4a4e;
+    line-height: 1.8;
+    padding: 16px 20px;
+    background: var(--pink-pale);
+    border-radius: 12px;
+    margin-bottom: 24px;
+  }
+  .result-close {
+    background: transparent;
+    border: 2px solid var(--pink-deep);
+    color: var(--pink-deep);
+    padding: 10px 36px;
+    border-radius: 50px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .result-close:hover { background: var(--pink-deep); color: white; }
+
+  @keyframes fadeDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:none; } }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:none; } }
+  @keyframes popIn { from { opacity:0; transform:scale(0.85); } to { opacity:1; transform:scale(1); } }
+  @keyframes shake {
+    0%,100% { transform:translateX(0); }
+    25% { transform:translateX(-6px); }
+    75% { transform:translateX(6px); }
+  }
+
+  @media (max-width: 600px) {
+    thead th.option-col { width: 60px; }
+    thead th { font-size: 0.68rem; padding: 10px 3px; }
+    td { font-size: 0.78rem; padding: 10px 3px; }
+    td.question { padding-left: 10px; }
+    .legend-grid { grid-template-columns: repeat(2, 1fr); }
+    .result-card { padding: 32px 24px 28px; }
+    .header h1 { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>일반화된 불안장애 척도</h1>
+    <div class="subtitle">Generalized Anxiety Disorder · GAD-7</div>
+  </div>
+
+  <div class="intro-box">
+    지난 2주 동안 다음의 문제들로 인해서 얼마나 자주 방해를 받았습니까? 각 문항에 해당하는 내용을 얼마나 자주 경험하였는지 표기해 주십시오.
+    <span class="citation">출처: 국립정신건강센터. (2019). 정신건강 검진도구 및 사용에 대한 표준지침.</span>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-label">
+      <span>응답 진행률</span>
+      <span id="progress-text">0 / 7</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table id="gad-table">
+      <thead>
+        <tr>
+          <th class="no-col">No.</th>
+          <th class="q-col">지난 2주 동안 당신은 다음의 문제들로 인해서<br>얼마나 자주 방해를 받았습니까?</th>
+          <th class="option-col">전혀<br>방해 받지<br>않았다</th>
+          <th class="option-col">며칠동안<br>방해<br>받았다</th>
+          <th class="option-col">일주일 이상<br>방해<br>받았다</th>
+          <th class="option-col">거의 매일<br>방해<br>받았다</th>
+        </tr>
+      </thead>
+      <tbody id="gad-body">
+      </tbody>
+    </table>
+  </div>
+
+  <div class="submit-area">
+    <button class="submit-btn" onclick="submitGAD()">결과 확인하기</button>
+    <div class="error-msg" id="error-msg">⚠ 모든 문항에 응답해 주세요.</div>
+  </div>
+
+</div>
+
+<!-- Result Modal -->
+<div class="result-overlay" id="result-overlay">
+  <div class="result-card">
+    <div class="result-icon" id="result-icon"></div>
+    <div class="result-score" id="result-score"></div>
+    <div class="result-score-label">TOTAL SCORE</div>
+    <div class="result-level" id="result-level"></div>
+    <div class="result-msg" id="result-msg"></div>
+    <button class="result-close" onclick="closeResult()">다시 하기</button>
+  </div>
+</div>
+
+<script>
+  // GAD-7 문항 (점수: 0=전혀, 1=며칠, 2=일주일이상, 3=거의매일)
+  const questions = [
+    { id: 1, text: "초조하거나 불안하거나 조마조마하게 느낀다." },
+    { id: 2, text: "걱정하는 것을 멈추거나 조절할 수가 없다." },
+    { id: 3, text: "여러 가지 것들에 대해 걱정을 너무 많이 한다." },
+    { id: 4, text: "편하게 있기가 어렵다." },
+    { id: 5, text: "너무 안절부절 못해서 가만히 있기가 힘들다." },
+    { id: 6, text: "쉽게 짜증이 나거나 쉽게 성을 내게 된다." },
+    { id: 7, text: "마치 끔찍한 일이 생길 것처럼 두렵게 느껴진다." },
+  ];
+
+  const answers = {};
+
+  const tbody = document.getElementById('gad-body');
+  questions.forEach(q => {
+    const tr = document.createElement('tr');
+    tr.id = `row-${q.id}`;
+    let cells = `<td class="no">${q.id}</td><td class="question">${q.text}</td>`;
+    for (let v = 0; v <= 3; v++) {
+      cells += `<td><div class="radio-wrap">
+        <input type="radio" name="q${q.id}" value="${v}" onchange="onAnswer(${q.id}, ${v})">
+      </div></td>`;
+    }
+    tr.innerHTML = cells;
+    tbody.appendChild(tr);
+  });
+
+  function onAnswer(qid, val) {
+    answers[qid] = val;
+    document.getElementById(`row-${qid}`).classList.add('answered');
+    document.getElementById(`row-${qid}`).style.outline = '';
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const answered = Object.keys(answers).length;
+    document.getElementById('progress-text').textContent = `${answered} / 7`;
+    document.getElementById('progress-fill').style.width = `${(answered / 7) * 100}%`;
+  }
+
+  function submitGAD() {
+    const errorEl = document.getElementById('error-msg');
+    if (Object.keys(answers).length < 7) {
+      errorEl.classList.add('show');
+      questions.forEach(q => {
+        if (answers[q.id] === undefined) {
+          const row = document.getElementById(`row-${q.id}`);
+          row.style.outline = '2px solid #c0637a';
+          row.style.outlineOffset = '-2px';
+        }
+      });
+      return;
+    }
+    errorEl.classList.remove('show');
+
+    const total = Object.values(answers).reduce((a, b) => a + b, 0);
+    showResult(total);
+  }
+
+  function showResult(score) {
+    let level, msg, icon, iconBg;
+
+    if (score <= 4) {
+      level = "불안 없음";
+      msg = "현재 불안 수준이 낮습니다. 건강한 심리 상태를 유지하고 있습니다. 꾸준한 자기관리로 좋은 상태를 이어가세요.";
+      icon = "😊"; iconBg = "#e8f5e9";
+    } else if (score <= 9) {
+      level = "경증 불안";
+      msg = "경미한 수준의 불안을 경험하고 있습니다. 규칙적인 생활과 충분한 휴식이 도움이 됩니다. 증상이 지속된다면 전문가 상담을 고려해 보세요.";
+      icon = "😌"; iconBg = "#fff8e1";
+    } else if (score <= 14) {
+      level = "중등도 불안";
+      msg = "중등도의 불안을 경험하고 있습니다. 스트레스 관리와 이완 기법(명상, 심호흡 등)을 실천해 보시기 바랍니다. 전문가와의 상담을 권고합니다.";
+      icon = "😟"; iconBg = "#fff3e0";
+    } else {
+      level = "중증 불안";
+      msg = "심각한 수준의 불안을 경험하고 있습니다. 전문가와 자신의 상태에 대해 이야기해 볼 것을 강력히 권고합니다.";
+      icon = "😔"; iconBg = "#fce4ec";
+    }
+
+    const iconEl = document.getElementById('result-icon');
+    iconEl.textContent = icon;
+    iconEl.style.background = iconBg;
+    document.getElementById('result-score').textContent = score;
+    document.getElementById('result-level').textContent = level;
+    document.getElementById('result-msg').textContent = msg;
+    document.getElementById('result-overlay').classList.add('show');
+  }
+
+  function closeResult() {
+    document.getElementById('result-overlay').classList.remove('show');
+    Object.keys(answers).forEach(k => delete answers[k]);
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    document.querySelectorAll('tbody tr').forEach(tr => {
+      tr.classList.remove('answered');
+      tr.style.outline = '';
+    });
+    updateProgress();
+  }
+</script>
+</body>
+</html>
